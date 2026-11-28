@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rewards AI</title>
+<style>
+body {
+  background:#0b1020;
+  color:white;
+  font-family:Arial,sans-serif;
+  padding:20px;
+}
+.card {
+  background:#19243a;
+  padding:20px;
+  border-radius:15px;
+  margin:15px 0;
+}
+h1 {color:#8caaff}
+button {
+  background:#7898ff;
+  color:#071126;
+  padding:12px;
+  border:0;
+  border-radius:10px;
+  font-weight:bold;
+}
+input {
+  padding:12px;
+  border-radius:8px;
+  width:90%;
+  margin:10px 0;
+}
+</style>
+</head>
+<body>
+
+<h1>Rewards AI</h1>
+<p>Seu painel Microsoft Rewards</p>
+
+<div class="card">
+<h2>Pontos registrados</h2>
+<h1 id="points">0</h1>
+<input id="amount" type="number" placeholder="Quantidade de pontos">
+<button onclick="addPoints()">Registrar pontos</button>
+</div>
+
+<div class="card">
+<h2>Atividades</h2>
+<p>Confira suas atividades no Microsoft Rewards.</p>
+<button onclick="window.open('https://rewards.bing.com/')">
+Abrir Microsoft Rewards
+</button>
+</div>
+
+<div class="card">
+<h2>Histórico</h2>
+<div id="history">Nenhum registro ainda.</div>
+</div>
+
+<script>
+let points = Number(localStorage.getItem("points") || 0);
+
+function update() {
+ document.getElementById("points").innerText = points;
+}
+
+function addPoints() {
+ let amount = Number(document.getElementById("amount").value);
+
+ if (!Number.isInteger(amount) || amount <= 0) {
+   alert("Digite uma quantidade válida.");
+   return;
+ }
+
+ points += amount;
+ localStorage.setItem("points", points);
+
+ let history = document.getElementById("history");
+ if (history.innerText === "Nenhum registro ainda.") {
+   history.innerText = "";
+ }
+
+ history.innerHTML += "<p>+" + amount + " pontos registrados</p>";
+ document.getElementById("amount").value = "";
+ update();
+}
+
+update();
+</script>
+
+</body>
+</html>
